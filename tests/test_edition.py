@@ -4,7 +4,7 @@ import re
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from edition import ROOT, lectures, build, edit, PENDING, CHANGES
+from edition import ROOT, lectures, build, edit, PENDING, CHANGES, QUOTATIONS
 from listening import mixed_script, PRIORITY
 
 class EditionTest(unittest.TestCase):
@@ -37,7 +37,7 @@ class EditionTest(unittest.TestCase):
                 changed+=1
                 self.assertIn(f'| {n} | {j} | [{t}]',log)
                 self.assertIn(f'| {before} | {after} |',log)
-        self.assertEqual((total,duplicates,changed,mixed),(65060,92,165,52))
+        self.assertEqual((total,duplicates,changed,mixed),(65060,92,228,52))
 
     def test_priority_disposition(self):
         for n,t,*_ in PRIORITY:
@@ -50,3 +50,17 @@ class EditionTest(unittest.TestCase):
     def test_cross_script(self):
         self.assertIn('رجالكم ونسائكم',self.files['34.md'])
         self.assertIn('صاعا من تمر',self.files['15.md'])
+
+    def test_reviewed_quotations(self):
+        self.assertEqual(len(QUOTATIONS),63)
+        for (n,t),(old,new,_) in QUOTATIONS.items():
+            original = next(line for time,line in self.data[n] if time==t)
+            expected = original.replace(old,new)
+            self.assertIn(f'**[{t}]** {expected}\n',self.files[f'{n:02}.md'])
+
+    def test_parallel_verses_unchanged(self):
+        for n,t,word in [(16,'58:23','قادرٌ'),(23,'36:57','تؤمن'),
+                         (23,'01:46:04','لهم اجر'),(23,'01:50:11','قبلهم')]:
+            line = next(line for time,line in self.data[n] if time==t)
+            self.assertIn(word,line)
+            self.assertEqual(edit(n,t,line)[0],line)

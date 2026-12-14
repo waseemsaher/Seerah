@@ -1,8 +1,9 @@
 """Apply limited, auditable readings to copies of timestamped transcripts."""
+import csv
 import hashlib
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-from read import ROOT, lectures, seconds, path, sources
+from read import verses, ROOT, lectures, seconds, path, sources
 from listening import PRIORITY, mixed_script, repair
 
 # Keys are lecture numbers, *not* the original archive numbers.
@@ -45,6 +46,32 @@ CHANGES = {
  (26,'31:12'):('نقد الصحيفه','نقض الصحيفة','عنوان الخبر في السيرة 1/374.'),
  (32,'42:52'):('من القريه العظيم','من القريتين عظيم','الزخرف 31. هذا جزء من استشهاد يمتد على سطرين.'),
 }
+
+def reviewed_quotations(previous):
+    """Only apply reviewed cues. Do not derive changes from search hits."""
+    quran = dict(verses())
+    names = [l.removeprefix('سورة ') for l in path('quran').read_text().splitlines()
+             if l.startswith('سورة ')]
+    changes = {}
+    with (ROOT/'scripts/quotations.tsv').open(encoding='utf-8') as stream:
+        for row in csv.DictReader(stream, delimiter='\t'):
+            cue = int(row['lecture']), row['time']
+            a, b = int(row['sura']), int(row['ayah'])
+            new = row['reading']
+            if cue in changes or cue in previous:
+                raise ValueError(('Duplicate quotation', cue))
+            if not new or f' {new} ' not in f' {quran[a,b]} ':
+                raise ValueError(('Unknown quotation', cue))
+            why = f'{names[a-1]} {b}، مقابلة نصية بالمصحف المرفق.'
+            if cue == (14,'01:05:23'):
+                why = 'اللفظ مشترك بين التوبة 33 والفتح 28 والصف 9.'
+            changes[cue] = row['original'], new, why
+    return changes
+
+
+QUOTATIONS = reviewed_quotations(CHANGES)
+CHANGES.update(QUOTATIONS)
+
 # Limit each substitution to the lectures whose occurrences were inspected.
 NAMES = [
  ({1,4,5,8,9,10,13,14,18,19,22,23,24,26},'عبد العزه','عبد العزى','رسم اسم العلم، انظر مثلًا السيرة 1/187 و250 و683.'),
@@ -109,21 +136,27 @@ def build():
     files={}
     changes=[]
     pending=[]
+    seen=[]
     for i,s,rows in lectures():
         n=int(i)-1
         if n==0:continue
+        seen.extend((n,t) for t,_ in rows if (n,t) in QUOTATIONS)
         draft,log,flags=compile_lecture(n,s)
         if re.findall(r'^\*\*\[([0-9:]+)\]',draft,re.M)!=[t for t,x in rows]:
             raise ValueError(n)
         files[f'{n:02}.md']=draft
         changes.extend((n,*x) for x in log)
         pending.extend((n,*x) for x in flags)
+    if sorted(seen) != sorted(QUOTATIONS):
+        raise ValueError('Missing or ambiguous quotation')
     if len(pending)!=len(PENDING):raise ValueError('Missing or ambiguous cue')
     def table(rows):
         return '\n'.join('| '+' | '.join(str(x).replace('|','&#124;') for x in row)+' |' for row in rows)
     report=f"""# سجل تحرير التفريغات
 
 تضم النسخة {len(files)} مجلسًا دون التشويقة. تغيّر {len(changes)} سطرًا. لم نسمع التسجيلات، ولا تُعد الصياغة المعدلة نقلًا حرفيًا عن الشيخ. الأرقام في عمود السطر تعدّ الأسطر المؤقتة بدءًا من 1، لأن عدة أسطر قد تبدأ في الثانية نفسها. يسبق رابط السماع موضع النص بخمس ثوانٍ.
+
+ضُبطت أجزاء من الاقتباسات على المصحف المرفق. قد يمتد المقتبس عبر سطرين. لا يدل إثبات كلمة من المصحف على أنها سُمعت في التسجيل، ولا يشمل الضبط بقية السطر بالضرورة.
 
 ## ما أبقيناه كما هو من قائمة الأولويات
 
