@@ -13,6 +13,7 @@
 ```sh
 python3 scripts/audit.py
 python3 scripts/matches.py
+python3 scripts/parallels.py
 python3 scripts/read.py lecture 02 05:43 06:39
 python3 scripts/read.py page 23833 1 4
 python3 scripts/read.py ayah 1 2
