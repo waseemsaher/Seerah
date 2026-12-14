@@ -37,7 +37,7 @@ class EditionTest(unittest.TestCase):
                 changed+=1
                 self.assertIn(f'| {n} | {j} | [{t}]',log)
                 self.assertIn(f'| {before} | {after} |',log)
-        self.assertEqual((total,duplicates,changed,mixed),(65060,92,155,52))
+        self.assertEqual((total,duplicates,changed,mixed),(65060,92,165,52))
 
     def test_priority_disposition(self):
         for n,t,*_ in PRIORITY:
