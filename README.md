@@ -6,6 +6,8 @@
 
 ابدأ من [سجل التقدم](PROGRESS.md) ثم [قرارات المشروع](DECISIONS.md). يحدّد [فهرس المصادر](SOURCES.json) النسخ ببصماتها، ويعرض [الفحص](reviews/audit.json) مؤشرات تحتاج إلى مراجعة. نجاح الاختبارات التقنية لا يعني اعتماد رواية أو تصحيح نص.
 
+تتوفر [مراجعات المجالس الخمسة والثلاثين](PROGRESS.md#فهرس-المراجعات) و[قائمة المواضع التي تحتاج إلى سماع](reviews/listening.md). تحفظ الملفات الأصلية ألفاظ التفريغ الآلي كما وردت.
+
 ## أدوات العمل
 
 تحتاج إلى Python 3.10 أو أحدث. من جذر المشروع شغّل الأوامر التالية مباشرة. تُفك تلقائيًا نسخ تفسير الطبري وفتح الباري والبداية والنهاية من sources/packed عند أول استعمال بعد التحقق من بصماتها.
@@ -14,6 +16,7 @@
 python3 scripts/audit.py
 python3 scripts/matches.py
 python3 scripts/parallels.py
+python3 scripts/listening.py
 python3 scripts/read.py lecture 02 05:43 06:39
 python3 scripts/read.py page 23833 1 4
 python3 scripts/read.py ayah 1 2
