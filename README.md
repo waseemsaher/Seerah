@@ -2,6 +2,12 @@
 
 مستودع إعداد المادة العلمية المصاحبة لمجالس الشيخ أحمد السيد في سيرة ابن هشام. يبدأ الطالب بالسماع، ثم يرجع إلى النصوص والشروح والتدريبات حسب حاجته.
 
+## التفريغات
+
+[تنزيل مسودة المجالس الـ35](https://github.com/waseemsaher/Seerah/raw/refs/heads/main/reviews/transcripts-draft.zip) · [مقارنة التعديلات بالأصل](reviews/CHANGES.md)
+
+الترقيم في المسودة من 01 إلى 35 حسب رقم المجلس. في الأرشيف الأصلي تسبق التشويقة المجلس الأول، فيبدأ عند الملف 02. تحفظ المسودة ترتيب السطور والتوقيتات. تُقرأ بوصفها تفريغًا آليًا مع تصحيحات محدودة، ولا يُعتمد عليها وحدها لنقل ألفاظ الشيخ.
+
 ## أين وصل العمل؟
 
 ابدأ من [سجل التقدم](PROGRESS.md) ثم [قرارات المشروع](DECISIONS.md). يحدّد [فهرس المصادر](SOURCES.json) النسخ ببصماتها، ويعرض [الفحص](reviews/audit.json) مؤشرات تحتاج إلى مراجعة. نجاح الاختبارات التقنية لا يعني اعتماد رواية أو تصحيح نص.
@@ -17,6 +23,7 @@ python3 scripts/audit.py
 python3 scripts/matches.py
 python3 scripts/parallels.py
 python3 scripts/listening.py
+python3 scripts/edition.py
 python3 scripts/read.py lecture 02 05:43 06:39
 python3 scripts/read.py page 23833 1 4
 python3 scripts/read.py ayah 1 2

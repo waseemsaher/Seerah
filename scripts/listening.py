@@ -1,5 +1,6 @@
 """Build a listening queue without changing any source transcript."""
 import re
+import unicodedata
 from read import ROOT, lectures, seconds
 
 PRIORITY = [
@@ -15,9 +16,18 @@ PRIORITY = [
     (15,'01:38:52','المطيّبون والأحلاف','هل سقط انتقال بين القائمتين؟ السيرة 1/131–132.'),
     (19,'44:47','عثمان بن مضعون','عثمان بن مظعون في السيرة 1/323.'),
     (26,'31:12','نقد الصحيفة','عنوان الخبر «نقض الصحيفة» في 1/374.'),
-    (32,'42:50','القريتين','افصل تلاوة الزخرف 31 عن شرح مكة والطائف.'),
+    (32,'42:52','القريتين','افصل تلاوة الزخرف 31 عن شرح مكة والطائف.'),
     (35,'21:11','ذكوان بن عبد قيس','تحقق من التكرار وقارن السيرة 1/431.'),
 ]
+
+def mixed_script(text):
+    return any(unicodedata.category(c).startswith("L") and
+               "ARABIC" not in unicodedata.name(c, "") for c in text)
+
+def repair(raw):
+    fixes={'رجالком.':'رجالكم','from تم قال':'من تمر قال','فulan':'فلان','Allahu':'الله','from the طائف to':'من الطائف إلى','from':'من','bkr':'بكر','ibn':'بن','Mecca':'مكة','مذวكور':'مذكور','احيana':'أحيانًا','Zaman':'الزمان','with':'مع','on':'على','عad':'عاد','abab':'أبا','Allah':'الله','ينكhunون':'ينكحون','abati':'أبتِ','فيتصดق':'فيتصدق','byوسف':'بيوسف','jaber':'جابر','زرara':'زرارة','zuraik':'زريق','sلمه':'سلمة','kذا':'كذا','بطn':'بطن','حwائجنا':'حوائجنا','rاد':'راد','sار':'سار','معrور':'معرور'}
+    pattern=re.compile('|'.join(map(re.escape,fixes)))
+    return pattern.sub(lambda m:fixes[m[0]],raw)
 
 def build():
     data={int(i)-1:(re.search(r'https?://\S+',s)[0],rows) for i,s,rows in lectures() if int(i)>1}
@@ -26,14 +36,11 @@ def build():
     lines=['# مواضع تحتاج إلى سماع','تبدأ الروابط قبل التوقيت المكتوب بخمس ثوانٍ لسماع السياق. العبارات مأخوذة من تفريغ آلي وقد تكون محرّفة. لا يُنسب الخطأ إلى المتحدث قبل سماع التسجيل.','## ألفاظ قد يتغيّر بها المعنى أو العزو','| المجلس | الوقت | موضوع المراجعة | ما يُفحص |\n|---|---|---|---|']
     for n,t,label,check in PRIORITY:
         lines.append(f'| [{n}]({n:02}.md) | {link(n,t)} | {label} | {check} |')
-    fixes={'فulan':'فلان','Allahu':'الله','from the طائف to':'من الطائف إلى','from':'من','bkr':'بكر','ibn':'بن','Mecca':'مكة','مذวكور':'مذكور','احيana':'أحيانًا','Zaman':'الزمان','with':'مع','on':'على','عad':'عاد','abab':'أبا','Allah':'الله','ينكhunون':'ينكحون','abati':'أبتِ','فيتصดق':'فيتصدق','byوسف':'بيوسف','jaber':'جابر','زرara':'زرارة','zuraik':'زريق','sلمه':'سلمه','kذا':'كذا','بطn':'بطن','حwائجنا':'حوائجنا','rاد':'راد','sار':'سار','معrور':'معرور'}
-    pattern=re.compile('|'.join(map(re.escape,fixes)))
     mixed=[]
     for n,(_,rows) in data.items():
         for t,raw in rows:
-            if not re.search('[A-Za-z\u0e00-\u0e7f]',raw):continue
-            draft=pattern.sub(lambda m:fixes[m[0]],raw)
-            if (n,t)==(15,'56:24'):draft='يحتمل «صاعًا من تمر». يُحسم بالسماع.'
+            if not mixed_script(raw):continue
+            draft=repair(raw)
             mixed.append(f'| [{n}]({n:02}.md) | {link(n,t)} | {raw} | {draft} |')
     intro=f'## اختلاط الحروف في {len(mixed)} سطرًا\n\nالمقترح يقتصر على موضع اختلاط الأبجديات. أبقينا سائر السطر على حاله ولو احتاج إلى تحرير آخر.\n\n| المجلس | الوقت | التفريغ الأصلي | مقترح للمقابلة |\n|---|---|---|---|'
     return '\n\n'.join(lines[:3]+['\n'.join(lines[3:]),'\n'.join([intro]+mixed)])+'\n'
