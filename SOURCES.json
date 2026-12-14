@@ -1,0 +1,62 @@
+{
+  "lectures": {
+    "path": "sources/raw/sera.zip",
+    "bytes": 1204724,
+    "sha256": "fb76274ec5bba15063340e8b0223df2c02813f8d29719ab16540a38304dc454f",
+    "blob": "7f0ddf3bb38d95a369fb0de6b5b515aa0e5fe608"
+  },
+  "4445": {
+    "path": "sources/raw/البداية والنهاية - ابن كثير (4445).txt",
+    "bytes": 21490771,
+    "sha256": "5ac105e43ff643d6c4d51220b6fc57627eb8c4898401311e3262403917a5e8cc",
+    "blob": "90f1950d359921275027650ff3b511cc7cf3ec26"
+  },
+  "1514": {
+    "path": "sources/raw/الروض الأنف - السهيلي (1514).txt",
+    "bytes": 5097535,
+    "sha256": "fdef8db7c07d45d4ae4f536a9b5d9b7bfef549cc7500cee2683fbb40f0c660a5",
+    "blob": "5e786caa6b283beaf4dbffdfc8a0cd6e32824aab"
+  },
+  "1686": {
+    "path": "sources/raw/الطبقات الكبرى - ابن سعد (1686).txt",
+    "bytes": 8299686,
+    "sha256": "b214beb5fd51eda151849176bfb834d275a1b2931caa6ff131a813f684372ff9",
+    "blob": "48d19e32bcb294f2ea52cad83cbdea3c443d48aa"
+  },
+  "quran": {
+    "path": "sources/raw/القرآن الكريم - بالرسم العثماني مع التشكيل.txt",
+    "bytes": 1412306,
+    "sha256": "80bcda864b32dcf9de16d1fc39dfd13a41936f85fbca21ffa50fe47ff3988912",
+    "blob": "9b31ff68f38280e9c5ec5282b61eeeec03627183"
+  },
+  "43": {
+    "path": "sources/raw/تفسير الطبري - الطبري (43).txt",
+    "bytes": 27943412,
+    "sha256": "a1bc3319d1dbff14ca62d5ad666d10f7f47a82e78c518128e290f045adf7380b",
+    "blob": "92990c6129bb2233ec06d79ede25e8b05c8aa175"
+  },
+  "23833": {
+    "path": "sources/raw/سيرة ابن هشام - ت السقا ورفاقه (23833).txt",
+    "bytes": 5746704,
+    "sha256": "748632cfd1f7582318bc1a450126377d0168d1b2702a5d9a0993fc763fe9f5df",
+    "blob": "acd5376ba646b70edfb95ad9424e512ba821d4b7"
+  },
+  "1681": {
+    "path": "sources/raw/صحيح البخاري - البخاري (1681).txt",
+    "bytes": 5983636,
+    "sha256": "897cf0976621bf3070937bcb75d9bec2816a00f59c410494bd4f0edb11e5d1fb",
+    "blob": "ae6c9aa49ea83575f65a4d744bae777e391c9027"
+  },
+  "1727": {
+    "path": "sources/raw/صحيح مسلم - مسلم (1727).txt",
+    "bytes": 4809177,
+    "sha256": "ffda898e6698e7d5642e2d1c5329abaabac6013d476f03ec06a86b54a0297d81",
+    "blob": "7498ee73d2fccd236f4bb070a512183cb8cc2279"
+  },
+  "1673": {
+    "path": "sources/raw/فتح الباري - ابن حجر العسقلاني (1673).txt",
+    "bytes": 32554082,
+    "sha256": "4262f2615f32b6f68274b20b5984c9a02a961768daf793906a7b11ca60d45a3c",
+    "blob": "56f6b39aca20f6be02a9486c633dd0eab69f6a37"
+  }
+}
