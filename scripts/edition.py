@@ -72,6 +72,36 @@ def reviewed_quotations(previous):
 QUOTATIONS = reviewed_quotations(CHANGES)
 CHANGES.update(QUOTATIONS)
 
+# Readings confined to the two lists of the Ansar. Keep hesitant speech intact.
+ANSAR = {
+ (34,'02:11:57'):('عقبه بن عامر','عقبة بن عمرو','أبو مسعود الأنصاري، السيرة 1/459، وقارن 02:11:41.'),
+ (34,'02:17:26'):('بن سنان العبيد','بن سنان بن عبيد','الطفيل بن مالك، السيرة 1/462.'),
+ (34,'02:18:00'):('حديدة بن عامر','حديدة بن عمرو','قطبة بن عامر، السيرة 1/462.'),
+ (34,'02:18:05'):('حديدة بن عامر','حديدة بن عمرو','يزيد أخو قطبة، السيرة 1/462.'),
+ (35,'12:19'):('اسعد بن زراه','أسعد بن زرارة','الطبقات 3/456 في خبر أصنام بني مالك.'),
+ (35,'19:49'):('بن خالده','بن خلدة','نسب ذكوان، السيرة 1/431 والطبقات 3/443.'),
+ (35,'39:08'):('لخارج من الولد زيد بن خارج','لخارجة من الولد زيد بن خارجة','الطبقات 3/396، ترجمة خارجة بن زيد.'),
+ (35,'39:17'):('حبيبه بنت خارج','حبيبة بنت خارجة','الطبقات 3/396 في زواجها من أبي بكر.'),
+ (35,'39:50'):('خارج مر','خارجة مر','السيرة 1/458 والطبقات 3/396.'),
+ (35,'57:11'):('معوذ الحارث','معوّذ بن الحارث','الطبقات 3/373، والد الربيّع وعميرة.'),
+ (35,'01:07:35'):('عباد بن صامت','عبادة بن الصامت','السيرة 1/431 و464 والطبقات 3/411.'),
+ (35,'01:08:46'):('سلام بن سلام بن وقش','سلمة بن سلامة بن وقش','السيرة 1/455 والطبقات 3/334. قارن المجلس 34 عند 01:59:43.'),
+ (35,'01:08:56'):('المنذر بن عامر','المنذر بن عمرو','السيرة 1/466 والطبقات 3/417. قارن 01:07:10.'),
+ (35,'01:09:49'):('بن رياب بن نعمان','بن رئاب بن النعمان','الطبقات 3/430، ترجمة جابر وأمه أم جابر.'),
+ (35,'01:13:05'):('بن نابل','بن نابئ','الطبقات 3/427 في ذكر أمه فكيهة. في السيرة 1/432 «نابي».'),
+}
+for time in ('38:09','38:52','39:42','40:06','40:27','01:14:37'):
+    ANSAR[35,time] = ('خارج بن زيد','خارجة بن زيد','ابن أبي زهير، الطبقات 3/395–396 والسيرة 1/458.')
+for time in ('38:19','38:25','38:45'):
+    ANSAR[35,time] = ('خارج','خارجة','خارجة بن زيد بن ثابت، الطبقات 5/200. سبب التسمية احتمال في الدرس.')
+for time in ('01:08:38','01:11:19','01:11:21','01:11:30','01:12:20'):
+    ANSAR[35,time] = ('اكرم','أقرم','ثابت بن أقرم، الطبقات 3/354. لا يثبت بالاسم شهود العقبة.')
+for time in ('01:06:44','01:10:33'):
+    ANSAR[35,time] = ('بن رياب','بن رئاب','الطبقات 3/430–431 والسيرة 1/430.')
+if CHANGES.keys() & ANSAR.keys():
+    raise ValueError('Overlapping editorial changes')
+CHANGES.update(ANSAR)
+
 # Limit each substitution to the lectures whose occurrences were inspected.
 NAMES = [
  ({1,4,5,8,9,10,13,14,18,19,22,23,24,26},'عبد العزه','عبد العزى','رسم اسم العلم، انظر مثلًا السيرة 1/187 و250 و683.'),
@@ -136,19 +166,20 @@ def build():
     files={}
     changes=[]
     pending=[]
+    required = QUOTATIONS.keys() | ANSAR.keys()
     seen=[]
     for i,s,rows in lectures():
         n=int(i)-1
         if n==0:continue
-        seen.extend((n,t) for t,_ in rows if (n,t) in QUOTATIONS)
+        seen.extend((n,t) for t,_ in rows if (n,t) in required)
         draft,log,flags=compile_lecture(n,s)
         if re.findall(r'^\*\*\[([0-9:]+)\]',draft,re.M)!=[t for t,x in rows]:
             raise ValueError(n)
         files[f'{n:02}.md']=draft
         changes.extend((n,*x) for x in log)
         pending.extend((n,*x) for x in flags)
-    if sorted(seen) != sorted(QUOTATIONS):
-        raise ValueError('Missing or ambiguous quotation')
+    if sorted(seen) != sorted(required):
+        raise ValueError('Missing or ambiguous reviewed cue')
     if len(pending)!=len(PENDING):raise ValueError('Missing or ambiguous cue')
     def table(rows):
         return '\n'.join('| '+' | '.join(str(x).replace('|','&#124;') for x in row)+' |' for row in rows)

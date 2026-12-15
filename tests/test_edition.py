@@ -4,7 +4,7 @@ import re
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from edition import ROOT, lectures, build, edit, PENDING, CHANGES, QUOTATIONS
+from edition import ROOT, lectures, build, edit, PENDING, CHANGES, QUOTATIONS, ANSAR
 from listening import mixed_script, PRIORITY
 
 class EditionTest(unittest.TestCase):
@@ -37,7 +37,7 @@ class EditionTest(unittest.TestCase):
                 changed+=1
                 self.assertIn(f'| {n} | {j} | [{t}]',log)
                 self.assertIn(f'| {before} | {after} |',log)
-        self.assertEqual((total,duplicates,changed,mixed),(65060,92,228,52))
+        self.assertEqual((total,duplicates,changed,mixed),(65060,92,259,52))
 
     def test_priority_disposition(self):
         for n,t,*_ in PRIORITY:
@@ -64,3 +64,18 @@ class EditionTest(unittest.TestCase):
             line = next(line for time,line in self.data[n] if time==t)
             self.assertIn(word,line)
             self.assertEqual(edit(n,t,line)[0],line)
+
+    def test_ansar_in_context(self):
+        self.assertEqual(len(ANSAR),31)
+        for (n,t),(old,new,why) in ANSAR.items():
+            line = next(line for time,line in self.data[n] if time==t)
+            self.assertEqual(line.count(old),1)
+            self.assertEqual(edit(n,t,line),(line.replace(old,new),why))
+        for t in ('07:57','21:11','41:40','41:49','42:01','42:26','01:09:30'):
+            line = next(line for time,line in self.data[35] if time==t)
+            self.assertEqual(edit(35,t,line)[0],line)
+
+    def test_two_kharijas(self):
+        self.assertIn('3/395',ANSAR[35,'38:09'][2])
+        self.assertIn('5/200',ANSAR[35,'38:19'][2])
+        self.assertIn('لخارجة من الولد زيد بن خارجة',self.files['35.md'])

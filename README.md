@@ -4,7 +4,7 @@
 
 ## التفريغات
 
-[قرارات مراجعة الاقتباسات](reviews/quotation-decisions.md) · [مقابلة الآيات بالمصحف](reviews/ayah-index.md) · [نتائج مراجعة المواضع الثمانية](reviews/pending.md)
+[دليل أسماء الأنصار](reviews/ansar.md) · [قرارات مراجعة الاقتباسات](reviews/quotation-decisions.md) · [مقابلة الآيات بالمصحف](reviews/ayah-index.md) · [نتائج مراجعة المواضع الثمانية](reviews/pending.md)
 
 [تنزيل مسودة المجالس الـ35](https://github.com/waseemsaher/Seerah/raw/refs/heads/main/reviews/transcripts-draft.zip) · [مقارنة التعديلات بالأصل](reviews/CHANGES.md)
 
